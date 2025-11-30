@@ -1,0 +1,95 @@
+.App {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.quarter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.top-left {
+  background: rgba(255, 255, 255, 0.02);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-right {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottom-left {
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottom-right {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.circle {
+  width: min(60%, 200px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(100, 200, 255, 0.1),
+    inset 0 0 30px rgba(255, 255, 255, 0.05),
+    inset 0 0 60px rgba(100, 200, 255, 0.05);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.circle::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 30%;
+  height: 20%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.circle::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(100, 200, 255, 0.3) 0%,
+    transparent 50%,
+    rgba(255, 100, 200, 0.2) 100%
+  );
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.circle:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 0 30px rgba(255, 255, 255, 0.2),
+    0 0 60px rgba(100, 200, 255, 0.2),
+    inset 0 0 40px rgba(255, 255, 255, 0.1),
+    inset 0 0 80px rgba(100, 200, 255, 0.1);
+  transform: scale(1.02);
+}
